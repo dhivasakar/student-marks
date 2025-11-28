@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8" />
+<title>Student Marks</title>
+<style>
+ body{font-family:Arial;padding:20px}
+ table{width:100%;border-collapse:collapse;margin-top:20px}
+ th,td{border:1px solid #ccc;padding:8px}
+ th{cursor:pointer;background:#eee}
+</style>
+</head>
+<body>
+<h2>Student Marks Table</h2>
+
+<label>Subject:</label>
+<select id="subF"><option value="all">All</option><option>Maths</option><option>Science</option><option>English</option></select>
+<label>Range:</label>
+<input id="minS" type="number" placeholder="Min"> 
+<input id="maxS" type="number" placeholder="Max"> 
+<button onclick="filt()">Apply</button>
+
+<table>
+<thead>
+<tr>
+<th onclick="sort(0)">Student</th>
+<th onclick="sort(1)">Subject</th>
+<th onclick="sort(2)">Score</th>
+</tr>
+</thead>
+<tbody id="tb"></tbody>
+</table>
+
+<script>
+const data=[
+ {student:"Arun",subject:"Maths",score:78},
+ {student:"Riya",subject:"Science",score:88},
+ {student:"John",subject:"English",score:67},
+ {student:"Meera",subject:"Maths",score:92},
+ {student:"Kiran",subject:"Science",score:55}
+];
+let dir=true;
+
+const load=d=>{
+ tb.innerHTML=d.map(x=>`<tr><td>${x.student}</td><td>${x.subject}</td><td>${x.score}</td></tr>`).join('');
+};
+
+function sort(i){
+ let k=["student","subject","score"][i];
+ let s=[...data].sort((a,b)=>a[k]>b[k]? (dir?1:-1) : (dir?-1:1));
+ dir=!dir;
+ load(s);
+}
+
+function filt(){
+ let sub=subF.value,min=minS.value||0,max=maxS.value||100;
+ load(data.filter(x=> (sub=="all"||x.subject==sub) && x.score>=min && x.score<=max));
+}
+
+load(data);
+</script>
+</body>
+</html>
